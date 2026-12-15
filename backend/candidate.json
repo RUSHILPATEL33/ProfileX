@@ -1,0 +1,148 @@
+{
+  "name": "Rushil Patel",
+  "full_name": "Patel Rushil Bipinchandra",
+  "headline": "B.Tech Artificial Intelligence Student | Machine Learning / Data Science Internship Candidate",
+  "summary": "B.Tech Artificial Intelligence student with hands-on experience developing end-to-end machine learning applications, from data preprocessing and feature engineering to model training, evaluation, and deployment. Experienced with Python, Scikit-learn, Pandas, NumPy, and FastAPI, with project experience in predictive maintenance, regression, and NLP-based classification. Seeking a Machine Learning / Data Science internship.",
+  "location": "Vadodara, Gujarat, India (open to Ahmedabad)",
+  "contact": {
+    "phone": "9724798465",
+    "email": "rushilp274@gmail.com"
+  },
+  "education": [
+    {
+      "institution": "Parul University",
+      "degree": "B.Tech",
+      "specialization": "Artificial Intelligence",
+      "period": "2024-2028",
+      "cgpa": 8.09,
+      "percentage": null,
+      "coursework": [
+        "Machine Learning",
+        "Natural Language Processing",
+        "Statistics",
+        "Data Structures & Algorithms",
+        "Object-Oriented Programming",
+        "Computer Networks"
+      ]
+    },
+    {
+      "institution": "Adani Vidya Mandir",
+      "degree": "CBSE",
+      "specialization": "Class 12",
+      "period": "2024",
+      "cgpa": null,
+      "percentage": 78.2,
+      "coursework": []
+    }
+  ],
+  "skills": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "C",
+    "Scikit-learn",
+    "XGBoost",
+    "Pandas",
+    "NumPy",
+    "Matplotlib",
+    "Seaborn",
+    "TF-IDF",
+    "Supervised Learning",
+    "Regression",
+    "Classification",
+    "Feature Engineering",
+    "Cross-Validation",
+    "Hyperparameter Tuning",
+    "Ensemble Methods",
+    "Natural Language Processing",
+    "Statistics",
+    "PostgreSQL",
+    "MongoDB",
+    "FastAPI",
+    "Node.js",
+    "React",
+    "Git",
+    "GitHub",
+    "Postman",
+    "VS Code",
+    "IntelliJ IDEA",
+    "Google Colab"
+  ],
+  "skill_categories": {
+    "programming": ["Python", "Java", "JavaScript", "C"],
+    "data_science_and_ml": ["Scikit-learn", "XGBoost", "Pandas", "NumPy", "Matplotlib", "Seaborn", "TF-IDF"],
+    "ml_concepts": ["Supervised Learning", "Regression", "Classification", "Feature Engineering", "Cross-Validation", "Hyperparameter Tuning", "Ensemble Methods", "NLP", "Statistics"],
+    "databases": ["PostgreSQL", "MongoDB"],
+    "frameworks": ["FastAPI", "Node.js", "React"],
+    "tools": ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA", "Google Colab"]
+  },
+  "projects": [
+    {
+      "name": "Factory Guardian - Predictive Maintenance System",
+      "description": "Developed an end-to-end predictive maintenance application using NASA C-MAPSS turbofan engine data to estimate Remaining Useful Life (RUL). Performed exploratory data analysis, preprocessing, and feature engineering to prepare engine sensor data for regression modeling. Integrated the trained ML model with a FastAPI backend and React dashboard to generate RUL predictions and visualize engine health.",
+      "technologies": ["Python", "Scikit-learn", "FastAPI", "React"],
+      "highlights": [
+        "Built an end-to-end Remaining Useful Life prediction application using NASA C-MAPSS turbofan engine data.",
+        "Performed exploratory data analysis, preprocessing, and feature engineering for regression modeling.",
+        "Integrated the trained model with a FastAPI backend and React dashboard."
+      ],
+      "github": "https://github.com/RUSHILPATEL33/Factory_Guardian",
+      "demo": "https://factory-guardian-frontend.vercel.app/"
+    },
+    {
+      "name": "Mental Health Score Prediction",
+      "description": "Built an end-to-end machine learning application to predict mental health scores from user-provided input features. Implemented data preprocessing, model training, evaluation, and Joblib-based model serialization. Served model predictions through a FastAPI backend integrated with a web-based frontend.",
+      "technologies": ["Python", "Scikit-learn", "FastAPI", "Pandas", "NumPy"],
+      "highlights": [
+        "Built an end-to-end ML application for predicting mental health scores from input features.",
+        "Implemented preprocessing, model training, evaluation, and Joblib-based model serialization.",
+        "Served predictions through FastAPI and a web frontend."
+      ],
+      "github": "https://github.com/RUSHILPATEL33/Mental-Health-Score",
+      "demo": "https://mental-health-score-henna.vercel.app/"
+    },
+    {
+      "name": "SMS Spam Classifier (NLP)",
+      "description": "Processed and deduplicated 5,572 SMS messages and addressed class imbalance (87:13) during model evaluation. Compared Naive Bayes, Logistic Regression, and Linear SVM using TF-IDF features and GridSearchCV. Achieved 0.94 precision, 0.88 recall, and 0.91 F1-score for spam while preventing data leakage during feature extraction.",
+      "technologies": ["Python", "TF-IDF", "Scikit-learn", "Naive Bayes", "Logistic Regression", "Linear SVM", "GridSearchCV"],
+      "highlights": [
+        "Processed and deduplicated 5,572 SMS messages.",
+        "Compared Naive Bayes, Logistic Regression, and Linear SVM with TF-IDF and GridSearchCV.",
+        "Reported spam precision of 0.94, recall of 0.88, and F1-score of 0.91.",
+        "Prevented data leakage during feature extraction."
+      ],
+      "github": "https://github.com/RUSHILPATEL33/sms-spam-classifier",
+      "demo": null
+    },
+    {
+      "name": "Build Your Own Git",
+      "description": "Developed a Java-based command-line version control system supporting repository initialization, file staging, commits, SHA-1 hashing, and file tracking.",
+      "technologies": ["Java", "SHA-1", "Command-Line Interface"],
+      "highlights": [
+        "Implemented repository initialization and file staging.",
+        "Added commit creation, SHA-1 hashing, and file tracking."
+      ],
+      "github": "https://github.com/RUSHILPATEL33/Mini-Git-java",
+      "demo": null
+    }
+  ],
+  "experience": [],
+  "certifications": [
+    "Python Certification - IBM",
+    "Statistics Certification - IBM",
+    "HTML & CSS Certification - Pearson",
+    "JavaScript Certification",
+    "NPTEL - Computer Networks"
+  ],
+  "achievements": [
+    "Contributor at GirlScript Summer of Code (GSSoC) 2026.",
+    "Contributor at Hacktoberfest 2026.",
+    "Merged 30+ contributions through open-source projects.",
+    "Solved 150+ problems on LeetCode."
+  ],
+  "social_links": {
+    "LinkedIn": "https://linkedin.com/in/rushil-patel-487054312",
+    "GitHub": "https://github.com/RUSHILPATEL33",
+    "LeetCode": "https://leetcode.com/rushilpatel_33"
+  }
+}
