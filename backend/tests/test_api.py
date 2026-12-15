@@ -1,5 +1,5 @@
 import json
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from fastapi.testclient import TestClient
 
@@ -47,6 +47,24 @@ def test_normal_chat_and_memory():
     assert first.json()["answer"] == "First answer"
     assert second.json()["answer"] == "Second answer"
     assert len(main.sessions["test"]) == 4
+
+
+def test_normal_chat_keeps_default_completion_budget():
+    response = Mock()
+    response.choices = [Mock()]
+    response.choices[0].message.content = "Answer"
+    groq_client = Mock()
+    groq_client.chat.completions.create.return_value = response
+
+    with patch("main._get_groq_client", return_value=groq_client):
+        answer = main.ask_groq(
+            [{"role": "user", "content": "Hello"}]
+        )
+
+    request = groq_client.chat.completions.create.call_args.kwargs
+    assert answer == "Answer"
+    assert request["max_completion_tokens"] == 500
+    assert "reasoning_effort" not in request
 
 
 def test_sessions_are_separate():
@@ -109,6 +127,8 @@ def test_match_valid_response():
     assert response_format["type"] == "json_schema"
     assert response_format["json_schema"]["name"] == "match_analysis"
     assert response_format["json_schema"]["strict"] is True
+    assert mocked.call_args.kwargs["max_completion_tokens"] == 4096
+    assert mocked.call_args.kwargs["reasoning_effort"] == "low"
     schema = response_format["json_schema"]["schema"]
     assert set(schema["properties"]) == set(schema["required"])
     assert schema["additionalProperties"] is False

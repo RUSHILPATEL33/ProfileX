@@ -260,7 +260,8 @@ def ask_groq(
     messages: list[dict[str, str]],
     *,
     response_format: dict[str, object] | None = None,
-    max_tokens: int = 500
+    max_completion_tokens: int = 500,
+    reasoning_effort: str | None = None,
 ) -> str:
 
     request = {
@@ -273,11 +274,14 @@ def ask_groq(
             *messages
         ],
         "temperature": 0.3,
-        "max_tokens": max_tokens
+        "max_completion_tokens": max_completion_tokens,
     }
 
     if response_format:
         request["response_format"] = response_format
+
+    if reasoning_effort:
+        request["reasoning_effort"] = reasoning_effort
 
     response = _get_groq_client().chat.completions.create(
         **request
@@ -507,7 +511,10 @@ def match_job(request: MatchRequest) -> MatchAnalysis:
         "Do not invent evidence. A requirement absent from the "
         "profile is not proof the candidate lacks it. "
         "Label it as missing evidence or unverified. "
-        "Explain that the score is evidence-based, not a hiring probability."
+        "Explain that the score is evidence-based, not a hiring probability. "
+        "Limit matching_skills to 8 items, candidate_strengths to 4, "
+        "unverified_requirements to 6, missing_evidence to 5, "
+        "relevant_projects to 3, and explanation to 100 words."
     )
 
     try:
@@ -523,7 +530,8 @@ def match_job(request: MatchRequest) -> MatchAnalysis:
                 }
             ],
             response_format=MATCH_ANALYSIS_RESPONSE_FORMAT,
-            max_tokens=1200
+            max_completion_tokens=4096,
+            reasoning_effort="low",
         )
 
         return MatchAnalysis.model_validate_json(raw)
