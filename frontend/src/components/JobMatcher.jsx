@@ -23,8 +23,10 @@ export default function JobMatcher() {
 
   return (
     <section className="matcher-section" id="matcher">
-      <div className="section-heading">
-        <div><span>Evidence-based analysis</span><h2>Job Match Analyzer</h2></div>
+      <div className="section-kicker">05 / ROLE ANALYSIS</div>
+      <div className="matcher-heading">
+        <div><p className="section-label">AI ENGINEERING JOB MATCH ANALYZER</p><h2>See how the profile aligns.</h2></div>
+        <p>Paste an AI Engineering role description to compare it against Rushil's candidate profile.</p>
       </div>
       <div className="matcher-grid">
         <div className="jd-panel">
@@ -41,12 +43,12 @@ export default function JobMatcher() {
           {error && <div className="error-message" role="alert">{error}</div>}
         </div>
         <div className="result-panel">
-          {!result && !loading && <div className="empty-state"><span>PX</span><p>Your evidence-based match analysis will appear here.</p></div>}
+          {!result && !loading && <div className="empty-state"><span>PX</span><p>Your evidence-based match analysis will appear here.</p><small>Analysis is based on the available profile, not a hiring probability.</small></div>}
           {loading && <div className="skeleton"><i></i><i></i><i></i></div>}
           {result && (
             <div className="match-result">
               <div className="score"><strong>{result.suitability_score}</strong><span>/100 evidence-based score</span></div>
-              <p className="recommendation">Interview recommendation: <strong>{result.interview_recommendation.replace("_", " ")}</strong></p>
+              <p className="recommendation">Interview recommendation: <strong>{result.interview_recommendation.replaceAll("_", " ")}</strong></p>
               <ResultList title="Matching skills" items={result.matching_skills} />
               <ResultList title="Candidate strengths" items={result.candidate_strengths} />
               <ResultList title="Unverified requirements" items={result.unverified_requirements} />

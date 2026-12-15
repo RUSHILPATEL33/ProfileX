@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
 import ChatWindow from "./components/ChatWindow";
 import JobMatcher from "./components/JobMatcher";
 import Footer from "./components/Footer";
@@ -22,6 +24,7 @@ export default function App() {
   const [messages, setMessages] = useState([welcome]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [backendStatus, setBackendStatus] = useState("checking");
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -33,7 +36,9 @@ export default function App() {
   }, [sessionId]);
 
   useEffect(() => {
-    health().catch((requestError) => setError(requestError.message));
+    health()
+      .then(() => setBackendStatus("online"))
+      .catch(() => setBackendStatus("offline"));
   }, []);
 
   async function handleSend(question) {
@@ -96,7 +101,16 @@ export default function App() {
       <Navbar theme={theme} onToggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")} />
       <main>
         <Hero />
-        <ChatWindow messages={messages} loading={loading} error={error} onSend={handleSend} onClear={handleClear} />
+        <About />
+        <Projects />
+        <ChatWindow
+          messages={messages}
+          loading={loading}
+          error={error}
+          backendStatus={backendStatus}
+          onSend={handleSend}
+          onClear={handleClear}
+        />
         <JobMatcher />
       </main>
       <Footer />

@@ -9,6 +9,7 @@ const questions = [
 export default function SuggestedQuestions({ onSelect, disabled }) {
   return (
     <div className="suggestions" aria-label="Suggested questions">
+      <span>START WITH</span>
       {questions.map((question) => (
         <button key={question} onClick={() => onSelect(question)} disabled={disabled}>
           {question}

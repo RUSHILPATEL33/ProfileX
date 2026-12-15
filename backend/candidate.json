@@ -1,8 +1,8 @@
 {
   "name": "Rushil Patel",
   "full_name": "Patel Rushil Bipinchandra",
-  "headline": "B.Tech Artificial Intelligence Student | Machine Learning / Data Science Internship Candidate",
-  "summary": "B.Tech Artificial Intelligence student with hands-on experience developing end-to-end machine learning applications, from data preprocessing and feature engineering to model training, evaluation, and deployment. Experienced with Python, Scikit-learn, Pandas, NumPy, and FastAPI, with project experience in predictive maintenance, regression, and NLP-based classification. Seeking a Machine Learning / Data Science internship.",
+  "headline": "B.Tech Artificial Intelligence Student | Aspiring AI Engineer",
+  "summary": "B.Tech Artificial Intelligence student at Parul University aspiring to become an AI Engineer. Building practical LLM-powered applications, intelligent systems and production-oriented AI solutions. Machine Learning and Deep Learning are important technical foundations, with hands-on project experience in Python, Scikit-learn, FastAPI, NLP, predictive maintenance and regression. Seeking AI Engineering internship opportunities where I can build practical LLM-powered applications, intelligent systems and production-oriented AI solutions.",
   "location": "Vadodara, Gujarat, India (open to Ahmedabad)",
   "contact": {
     "phone": "9724798465",
@@ -37,8 +37,17 @@
   ],
   "skills": [
     "Python",
-    "Java",
+    "Generative AI",
+    "LLM APIs",
+    "FastAPI",
+    "Prompt Engineering",
+    "Pydantic",
+    "AI Application Development",
+    "Machine Learning",
+    "Deep Learning",
+    "NLP",
     "JavaScript",
+    "Java",
     "C",
     "Scikit-learn",
     "XGBoost",
@@ -56,11 +65,11 @@
     "Ensemble Methods",
     "Natural Language Processing",
     "Statistics",
-    "PostgreSQL",
-    "MongoDB",
+    "AI Agents",
+    "RAG",
+    "Production-oriented AI Systems",
     "FastAPI",
     "Node.js",
-    "React",
     "Git",
     "GitHub",
     "Postman",
@@ -69,14 +78,28 @@
     "Google Colab"
   ],
   "skill_categories": {
-    "programming": ["Python", "Java", "JavaScript", "C"],
-    "data_science_and_ml": ["Scikit-learn", "XGBoost", "Pandas", "NumPy", "Matplotlib", "Seaborn", "TF-IDF"],
-    "ml_concepts": ["Supervised Learning", "Regression", "Classification", "Feature Engineering", "Cross-Validation", "Hyperparameter Tuning", "Ensemble Methods", "NLP", "Statistics"],
-    "databases": ["PostgreSQL", "MongoDB"],
-    "frameworks": ["FastAPI", "Node.js", "React"],
+    "programming_and_development": ["Python", "Java", "JavaScript", "C"],
+    "ai_engineering_implemented": ["LLM APIs", "Prompt Engineering", "Pydantic", "AI Application Development"],
+    "ai_engineering_learning": ["Generative AI", "AI Agents", "RAG", "Production-oriented AI Systems"],
+    "ai_foundations_implemented": ["Machine Learning", "NLP", "Scikit-learn", "XGBoost", "Pandas", "NumPy", "Matplotlib", "Seaborn", "TF-IDF", "Supervised Learning", "Regression", "Classification", "Feature Engineering", "Cross-Validation", "Hyperparameter Tuning", "Ensemble Methods", "Statistics"],
+    "ai_foundations_practiced": ["Deep Learning"],
+    "frameworks_and_infrastructure": ["FastAPI", "Node.js"],
     "tools": ["Git", "GitHub", "Postman", "VS Code", "IntelliJ IDEA", "Google Colab"]
   },
   "projects": [
+    {
+      "name": "ProfileX - AI-Powered Personal Representative",
+      "description": "Built a full-stack AI application that gives recruiters an interactive, profile-grounded representative. The React frontend uses a FastAPI backend with Groq LLM API integration, Pydantic request validation, session-based conversation history, streaming responses, and an evidence-based job description matcher.",
+      "technologies": ["Python", "FastAPI", "Groq", "Pydantic", "React", "Server-Sent Events"],
+      "highlights": [
+        "Built a profile-grounded AI assistant with session-based conversation history.",
+        "Integrated a Groq LLM API with streaming Server-Sent Events responses.",
+        "Used Pydantic validation and a React frontend for an AI application interface.",
+        "Implemented an evidence-based job description matching workflow."
+      ],
+      "github": "https://github.com/RUSHILPATEL33/ProfileX",
+      "demo": null
+    },
     {
       "name": "Factory Guardian - Predictive Maintenance System",
       "description": "Developed an end-to-end predictive maintenance application using NASA C-MAPSS turbofan engine data to estimate Remaining Useful Life (RUL). Performed exploratory data analysis, preprocessing, and feature engineering to prepare engine sensor data for regression modeling. Integrated the trained ML model with a FastAPI backend and React dashboard to generate RUL predictions and visualize engine health.",

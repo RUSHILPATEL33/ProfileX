@@ -11,7 +11,7 @@ export default function ChatInput({ onSend, disabled }) {
   }
 
   return (
-    <div className="chat-input">
+    <form className="chat-input" onSubmit={(event) => { event.preventDefault(); submit(); }}>
       <textarea
         value={value}
         onChange={(event) => setValue(event.target.value)}
@@ -25,7 +25,7 @@ export default function ChatInput({ onSend, disabled }) {
         aria-label="Message XO"
         rows="2"
       />
-      <button onClick={submit} disabled={disabled || !value.trim()} aria-label="Send message">↑</button>
-    </div>
+      <button type="submit" disabled={disabled || !value.trim()} aria-label="Send message">↑</button>
+    </form>
   );
 }
