@@ -97,7 +97,7 @@ def test_match_valid_response():
         "interview_recommendation": "maybe",
         "explanation": "Evidence-based assessment.",
     }
-    with patch("main.ask_groq", return_value=json.dumps(result)):
+    with patch("main.ask_groq", return_value=json.dumps(result)) as mocked:
         response = client.post(
             "/match",
             json={"job_description": "Python machine learning role"},
@@ -105,6 +105,58 @@ def test_match_valid_response():
 
     assert response.status_code == 200
     assert response.json()["suitability_score"] == 72
+    response_format = mocked.call_args.kwargs["response_format"]
+    assert response_format["type"] == "json_schema"
+    assert response_format["json_schema"]["name"] == "match_analysis"
+    assert response_format["json_schema"]["strict"] is True
+    schema = response_format["json_schema"]["schema"]
+    assert set(schema["properties"]) == set(schema["required"])
+    assert schema["additionalProperties"] is False
+
+
+def test_match_missing_required_field():
+    result = {
+        "suitability_score": 72,
+        "matching_skills": ["Python"],
+        "candidate_strengths": ["Machine learning"],
+        "unverified_requirements": [],
+        "missing_evidence": [],
+        "relevant_projects": [],
+        "interview_recommendation": "maybe",
+    }
+    with patch("main.ask_groq", return_value=json.dumps(result)):
+        response = client.post(
+            "/match",
+            json={"job_description": "Python role"},
+        )
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "The AI service returned an invalid match analysis."
+    )
+
+
+def test_match_invalid_enum_value():
+    result = {
+        "suitability_score": 72,
+        "matching_skills": ["Python"],
+        "candidate_strengths": ["Machine learning"],
+        "unverified_requirements": [],
+        "missing_evidence": [],
+        "relevant_projects": [],
+        "interview_recommendation": "unlikely",
+        "explanation": "Evidence-based assessment.",
+    }
+    with patch("main.ask_groq", return_value=json.dumps(result)):
+        response = client.post(
+            "/match",
+            json={"job_description": "Python role"},
+        )
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "The AI service returned an invalid match analysis."
+    )
 
 
 def test_match_invalid_response():
@@ -115,3 +167,20 @@ def test_match_invalid_response():
         )
 
     assert response.status_code == 502
+
+
+def test_match_groq_api_error_is_safe(caplog):
+    with patch(
+        "main.ask_groq",
+        side_effect=RuntimeError("Groq unavailable"),
+    ):
+        response = client.post(
+            "/match",
+            json={"job_description": "Python role"},
+        )
+
+    assert response.status_code == 502
+    assert response.json()["detail"] == (
+        "The AI service is temporarily unavailable. Please try again."
+    )
+    assert "Groq request failed: Groq unavailable" in caplog.text

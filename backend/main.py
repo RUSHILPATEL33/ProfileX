@@ -40,6 +40,60 @@ MAX_HISTORY_MESSAGES = 20
 MAX_QUESTION_LENGTH = 2000
 MAX_JOB_DESCRIPTION_LENGTH = 12000
 
+MATCH_ANALYSIS_RESPONSE_FORMAT = {
+    "type": "json_schema",
+    "json_schema": {
+        "name": "match_analysis",
+        "strict": True,
+        "schema": {
+            "type": "object",
+            "properties": {
+                "suitability_score": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100,
+                },
+                "matching_skills": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+                "candidate_strengths": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+                "unverified_requirements": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+                "missing_evidence": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+                "relevant_projects": {
+                    "type": "array",
+                    "items": {"type": "string"},
+                },
+                "interview_recommendation": {
+                    "type": "string",
+                    "enum": ["strong_yes", "yes", "maybe", "no"],
+                },
+                "explanation": {"type": "string"},
+            },
+            "required": [
+                "suitability_score",
+                "matching_skills",
+                "candidate_strengths",
+                "unverified_requirements",
+                "missing_evidence",
+                "relevant_projects",
+                "interview_recommendation",
+                "explanation",
+            ],
+            "additionalProperties": False,
+        },
+    },
+}
+
 
 def _cors_origins() -> list[str]:
     default = (
@@ -205,7 +259,7 @@ def _append(session_id: str, role: str, content: str) -> None:
 def ask_groq(
     messages: list[dict[str, str]],
     *,
-    response_format: dict[str, str] | None = None,
+    response_format: dict[str, object] | None = None,
     max_tokens: int = 500
 ) -> str:
 
@@ -266,7 +320,7 @@ def stream_groq(
 
 
 def _safe_ai_error(error: Exception) -> HTTPException:
-    logger.exception("Groq request failed")
+    logger.exception("Groq request failed: %s", error)
 
     return HTTPException(
         status_code=502,
@@ -442,6 +496,9 @@ def match_job(request: MatchRequest) -> MatchAnalysis:
 
     instructions = (
         "Analyze the job description against the candidate profile. "
+        "Use only evidence present in the candidate profile. "
+        "Do not infer or invent candidate experience, skills, "
+        "projects, qualifications, achievements, or statistics. "
         "Return only valid JSON with suitability_score (0-100), "
         "matching_skills, candidate_strengths, "
         "unverified_requirements, missing_evidence, "
@@ -465,7 +522,7 @@ def match_job(request: MatchRequest) -> MatchAnalysis:
                     "content": f"JOB DESCRIPTION:\n{job_description}"
                 }
             ],
-            response_format={"type": "json_object"},
+            response_format=MATCH_ANALYSIS_RESPONSE_FORMAT,
             max_tokens=1200
         )
 
