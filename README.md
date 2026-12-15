@@ -1,113 +1,119 @@
 # ProfileX
 
-### Beyond the Resume. Meet Your AI.
+<div align="center">
 
-<p align="center">
-  <img src="assets/xo-logo.png" alt="XO AI Assistant Logo" width="280" />
-</p>
+  <img src="assets/xo-logo.png" alt="XO AI Assistant" width="110"/>
 
-<p align="center"><strong>Your Professional Identity, Powered by AI.</strong></p>
+  <h2>Beyond the Resume. Meet Your AI.</h2>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Groq-000000?style=for-the-badge" alt="Groq" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-</p>
+  <p>
+    An AI-powered professional portfolio where recruiters can
+    interact with your personal AI representative.
+  </p>
 
-<p align="center">
-  <a href="https://github.com/RUSHILPATEL33/ProfileX">GitHub Repository</a>
-  · <a href="#features">Features</a>
-  · <a href="#installation--local-development">Installation</a>
-  · <a href="#api-reference">API Reference</a>
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+    <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+    <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React"/>
+    <img src="https://img.shields.io/badge/Groq-000000?style=flat-square" alt="Groq"/>
+    <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite"/>
+  </p>
 
----
+  <p>
+    <a href="https://github.com/RUSHILPATEL33/ProfileX">Repository</a>
+    ·
+    <a href="#-features">Features</a>
+    ·
+    <a href="#-installation">Installation</a>
+    ·
+    <a href="#-api-reference">API Docs</a>
+  </p>
 
-## Table of Contents
-
-- [Overview](#overview)
-- [Why ProfileX?](#why-profilex)
-- [Features](#features)
-- [How It Works](#how-it-works)
-- [Technology Stack](#technology-stack)
-- [Project Architecture](#project-architecture)
-- [Installation & Local Development](#installation--local-development)
-- [Environment Configuration](#environment-configuration)
-- [API Reference](#api-reference)
-- [AI Design](#ai-design)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Security & Privacy](#security--privacy)
-- [Roadmap](#roadmap)
-- [Author](#author)
+</div>
 
 ---
 
-## Overview
+## 🎯 Overview
 
 Traditional resumes provide limited space to communicate a candidate's technical abilities, project experience, and achievements.
 
-**ProfileX** takes a more interactive approach. It gives recruiters an AI representative they can talk to, making it easier to explore a candidate's skills, projects, education, and professional journey.
+**ProfileX** explores a different approach.
+
+It transforms a traditional resume into an interactive AI-powered professional portfolio where recruiters can communicate directly with an AI representative of the candidate.
 
 Meet **XO**, the AI assistant inside ProfileX.
 
-Recruiters can ask questions such as:
+Instead of simply reading a resume, recruiters can ask XO questions about:
 
-- What technologies does this candidate know?
-- Explain the Factory Guardian project.
-- What are the candidate's strongest Machine Learning projects?
-- What makes this candidate suitable for an AI internship?
-- Does the candidate's profile show experience with a particular technology?
+- Education and qualifications.
+- Technical skills and expertise.
+- Machine Learning and AI projects.
+- Certifications and achievements.
+- Professional experience.
+- Job-specific suitability.
 
-XO uses structured candidate information as its source of context. It is instructed to acknowledge when information is not available rather than inventing qualifications or experience.
+XO uses structured candidate information to generate relevant, professional, and evidence-grounded responses.
 
-**The idea: don't just send a resume. Let recruiters interact with your professional identity.**
+> Don't just send a resume. Let recruiters interact with your professional identity.
 
-## Why ProfileX?
+---
 
-A traditional resume is static. ProfileX provides a conversational way to explore the information behind it.
+## 💡 Why ProfileX?
 
-The project brings together:
+A traditional resume tells recruiters what a candidate has done, but it doesn't provide an interactive way to explore that information.
 
-- Natural-language interaction.
+ProfileX bridges this gap using Generative AI.
+
+It combines:
+
+- Natural language interaction.
 - Structured candidate profiles.
 - LLM-powered responses.
-- Session-based conversation context.
+- Conversation context.
 - Streaming responses.
 - Job description analysis.
-- A React-based web interface.
+- A modern React interface.
 
-## Features
+The goal is to demonstrate how AI engineering concepts can be combined to build a practical, real-world application.
 
-### XO — AI Personal Representative
+---
+
+## ✨ Features
+
+### 🤖 XO — AI Personal Representative
+
+Meet XO, the AI representative of the candidate.
 
 - Answers questions about education and qualifications.
-- Explains technical skills and projects using candidate-profile information.
-- Is instructed not to invent qualifications, skills, or experience.
-- Communicates when requested information is not present in the profile.
+- Explains technical skills and projects.
+- Uses candidate information as its knowledge source.
+- Avoids inventing qualifications or experience.
+- Admits when information is unavailable.
+- Communicates professionally with recruiters.
 
-### Interactive AI Chat
+### 💬 Interactive AI Chat
 
-- Chat-style conversational interface.
+- ChatGPT-inspired conversational interface.
 - Suggested recruiter questions.
 - AI-generated responses.
-- Conversation history within a session.
-- Copy-response and clear-conversation controls.
-- Responsive interface.
+- Conversation history.
+- Copy response functionality.
+- Clear conversation option.
+- Responsive chat experience.
 
-### Streaming Responses
+### ⚡ Streaming Responses
 
-The backend provides an SSE-based streaming endpoint intended to deliver generated responses progressively. Verify streaming end to end in the deployed environment before relying on it in production.
+ProfileX includes an SSE-based streaming API designed to deliver AI responses progressively instead of waiting for the complete response.
 
-### Conversation Memory
+### 🧠 Conversation Memory
 
-The backend supports session-based conversation context. The current in-memory implementation does not persist sessions after a backend restart.
+Session-based conversation history allows XO to understand follow-up questions within a conversation.
 
-### Job Description Matching
+The current implementation uses in-memory storage. Conversations are not permanently retained after a backend restart.
 
-Recruiters can submit a job description for an AI-assisted comparison with the candidate profile. The analysis can include:
+### 🎯 Job Description Matching
+
+Recruiters can submit a job description and receive a structured candidate assessment containing:
 
 - Suitability score.
 - Matching skills.
@@ -115,24 +121,37 @@ Recruiters can submit a job description for an AI-assisted comparison with the c
 - Unverified requirements.
 - Relevant projects.
 - Interview recommendation.
+- Evidence-based explanation.
 
-The score is an evidence-based model output, not a statistically validated hiring probability.
+The suitability score represents an AI-assisted assessment, not a statistically validated hiring probability.
 
-## How It Works
+### 🎨 Modern User Interface
 
-ProfileX connects a React frontend, a Python/FastAPI backend, a structured candidate profile, and the Groq API.
+- Premium dark-themed interface.
+- Responsive React components.
+- Modern typography.
+- Smooth transitions.
+- Loading indicators.
+- Suggested question interactions.
+- Mobile-friendly design.
+
+---
+
+## 🔄 How It Works
+
+ProfileX connects a React frontend, Python backend, structured candidate profile, and an LLM API.
 
 ```mermaid
 flowchart TD
     A[Recruiter] --> B[ProfileX React Frontend]
     B --> C[FastAPI Backend]
     C --> D[Pydantic Validation]
-    C --> E[Candidate Profile JSON]
-    D --> F[System Prompt and Session History]
+    D --> E[Candidate Profile JSON]
+    C --> F[System Prompt and Conversation History]
     E --> F
     F --> G[Groq API]
-    G --> H[Generated Response]
-    H --> I[JSON Response or SSE Stream]
+    G --> H[LLM Response]
+    H --> I[JSON or SSE Streaming]
     I --> B
     B --> J[XO Chat Interface]
 ```
@@ -141,34 +160,41 @@ flowchart TD
 
 1. A recruiter enters a question in ProfileX.
 2. React sends the request to the FastAPI backend.
-3. Pydantic validates the request.
-4. The backend combines the candidate profile, system prompt, and relevant session history.
-5. Groq generates a response.
-6. The backend returns a JSON response or an SSE stream.
-7. XO displays the response to the recruiter.
+3. The backend validates the request using Pydantic.
+4. Candidate information and relevant conversation history are included in the LLM context.
+5. Groq generates the response.
+6. The backend returns a normal response or streams it progressively.
+7. XO displays the answer to the recruiter.
 
-## Technology Stack
+---
+
+## 🛠 Technology Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
 | Frontend | React | Interactive user interface |
-| Build tool | Vite | Frontend development and builds |
+| Build Tool | Vite | Frontend development and builds |
 | Styling | CSS | Responsive UI |
 | Backend | Python | Application logic |
-| API framework | FastAPI | HTTP endpoints |
+| API Framework | FastAPI | REST API endpoints |
 | Validation | Pydantic | Structured data validation |
-| LLM provider | Groq | AI response generation |
-| AI model | `openai/gpt-oss-20b` | Language model |
-| Candidate data | JSON | Structured candidate profile |
-| Streaming | Server-Sent Events | Progressive response delivery |
-| Version control | Git and GitHub | Source code management |
-| Planned backend hosting | Render | Backend deployment |
-| Planned frontend hosting | Vercel | Frontend deployment |
+| LLM Provider | Groq | AI response generation |
+| AI Model | openai/gpt-oss-20b | Language model |
+| Candidate Data | JSON | Structured candidate profile |
+| Streaming | Server-Sent Events | Progressive AI responses |
+| Version Control | Git and GitHub | Source code management |
+| Backend Hosting | Render | Deployment |
+| Frontend Hosting | Vercel | Deployment |
 
-## Project Architecture
+---
+
+## 🏗 Project Architecture
 
 ```text
 ProfileX/
+│
+├── assets/
+│   └── xo-logo.png
 │
 ├── backend/
 │   ├── main.py
@@ -176,6 +202,8 @@ ProfileX/
 │   ├── candidate.json
 │   ├── requirements.txt
 │   └── tests/
+│       ├── __init__.py
+│       └── test_api.py
 │
 ├── frontend/
 │   ├── public/
@@ -189,76 +217,114 @@ ProfileX/
 │   │   │   ├── SuggestedQuestions.jsx
 │   │   │   ├── JobMatcher.jsx
 │   │   │   └── Footer.jsx
+│   │   │
 │   │   ├── services/
 │   │   │   └── api.js
+│   │   │
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   └── main.jsx
+│   │
 │   ├── package.json
 │   └── vite.config.js
 │
-├── assets/
-│   └── xo-logo.png
 ├── .env.example
 ├── .gitignore
 ├── PROJECT_PROGRESS.md
 └── README.md
 ```
 
-## Installation & Local Development
+---
+
+## 🚀 Installation
+
+Follow these instructions to run ProfileX locally.
 
 ### Prerequisites
+
+Make sure you have installed:
 
 - Python 3.10 or later.
 - Node.js and npm.
 - Git.
 - A Groq API key.
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/RUSHILPATEL33/ProfileX.git
+
 cd ProfileX
 ```
 
-### 2. Configure environment variables
+### 2. Backend Setup
 
-Create a `.env` file in the project root:
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Configure Environment Variables
+
+Create a `.env` file in the root ProfileX directory.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=openai/gpt-oss-20b
 ```
 
-Keep the real `.env` file out of version control. Use `.env.example` as a template only.
+Never commit your actual API key.
 
-### 3. Set up the backend
+### 4. Start the Backend
 
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-```
+From the `backend` directory:
 
-Start the backend from the `backend` directory:
-
-```powershell
+```bash
 python -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-Local backend URLs:
+Backend URL:
 
-- API: `http://127.0.0.1:8001`
-- Swagger documentation: `http://127.0.0.1:8001/docs`
-- Health check: `http://127.0.0.1:8001/health`
+`http://127.0.0.1:8001`
 
-### 4. Set up the frontend
+Interactive API documentation:
 
-Open a second terminal from the repository root:
+`http://127.0.0.1:8001/docs`
 
-```powershell
+Health check:
+
+`http://127.0.0.1:8001/health`
+
+### 5. Frontend Setup
+
+Open a separate terminal and navigate to the frontend:
+
+```bash
 cd frontend
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
@@ -270,38 +336,46 @@ VITE_API_BASE_URL=http://127.0.0.1:8001
 
 Start the frontend:
 
-```powershell
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite, usually `http://localhost:5173`.
+Open the local URL printed by Vite, usually:
 
-Keep both backend and frontend terminals running during local development. Restart the Vite server after changing frontend environment variables.
+`http://localhost:5173`
 
-## Environment Configuration
+**Important:** Keep both backend and frontend terminals running during local development.
 
-| Variable | Where it belongs | Description |
-|---|---|---|
-| `GROQ_API_KEY` | Backend environment | Groq API authentication key |
-| `GROQ_MODEL` | Backend environment | LLM model identifier |
-| `CORS_ORIGINS` | Backend environment | Allowed frontend origins |
-| `VITE_API_BASE_URL` | Frontend environment | Backend URL used by React |
+---
 
-The Groq API key must remain on the backend. Never put it in a `VITE_` variable or frontend source code.
+## ⚙️ Environment Configuration
 
-## API Reference
+| Variable | Description |
+|---|---|
+| `GROQ_API_KEY` | Groq API authentication key |
+| `GROQ_MODEL` | LLM model identifier |
+| `VITE_API_BASE_URL` | Backend URL consumed by React |
+| `CORS_ORIGINS` | Allowed frontend origins |
 
-Local API base URL: `http://127.0.0.1:8001`
+The Groq API key must only exist on the backend.
+
+---
+
+## 🔌 API Reference
+
+Base URL for local development:
+
+`http://127.0.0.1:8001`
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/health` | Backend health check |
 | POST | `/chat` | Normal AI chat |
 | POST | `/chat/stream` | Streaming AI chat |
-| DELETE | `/chat/{session_id}` | Clear a conversation session |
+| DELETE | `/chat/{session_id}` | Clear a conversation |
 | POST | `/match` | Job description analysis |
 
-### Health check
+### Health Check
 
 ```http
 GET /health
@@ -331,21 +405,21 @@ Example request:
 }
 ```
 
-### Streaming chat
+### Streaming Chat
 
 ```http
 POST /chat/stream
 ```
 
-This endpoint uses Server-Sent Events to send response chunks progressively.
+Uses Server-Sent Events to deliver response chunks progressively.
 
-### Clear conversation
+### Clear Conversation
 
 ```http
 DELETE /chat/example-session
 ```
 
-### Job description matching
+### Job Description Matching
 
 ```http
 POST /match
@@ -359,86 +433,114 @@ Example request:
 }
 ```
 
-For the exact request and response schemas, open the FastAPI Swagger documentation at `/docs`.
+For complete request and response schemas, visit the FastAPI Swagger documentation at `/docs`.
 
-## AI Design
+---
 
-XO uses a system prompt and structured candidate information to guide responses.
+## 🧠 AI Design
 
-### Grounded responses
+XO uses a system prompt and structured candidate information to guide its responses.
 
-XO is instructed to use the candidate profile rather than inventing qualifications or experience.
+The system prompt establishes the assistant's identity and defines the boundaries of its answers.
 
-### Honesty
+### Core Principles
 
-When information is not present in the profile, XO should say so.
+**Grounded Responses**
 
-### Professional communication
+XO uses information from the candidate profile instead of inventing qualifications or experience.
+
+**Honesty**
+
+When information is unavailable, XO should explicitly communicate that limitation.
+
+**Professional Communication**
 
 Responses should be clear, concise, friendly, and appropriate for recruiter interactions.
 
-### Privacy
+**Privacy**
 
-Personal contact details should not be included in normal AI context or disclosed unnecessarily.
+Personal contact information should not be unnecessarily exposed in normal conversations.
 
-## Testing
+**Context Awareness**
 
-Run backend tests from the `backend` directory:
+Conversation history allows XO to understand follow-up questions within the same session.
 
-```powershell
+---
+
+## 🧪 Testing
+
+The backend includes a test suite under:
+
+```text
+backend/tests/
+```
+
+Run backend tests from the backend directory:
+
+```bash
 python -m pytest
 ```
 
-Build the frontend from the `frontend` directory:
+Build the frontend:
 
-```powershell
+```bash
+cd frontend
+
 npm run build
 ```
 
-Test the following areas before release:
+Important areas to test:
 
-- Candidate profile loading and validation.
-- Normal chat requests and responses.
-- Streaming responses in the browser.
-- Conversation memory and session isolation.
+- Candidate profile validation.
+- API request and response handling.
+- Normal chat.
+- Streaming responses.
+- Conversation memory.
+- Session isolation.
 - Conversation clearing.
 - Job description matching.
-- Frontend/backend communication.
-- Responsive layout and error states.
+- Frontend-backend communication.
+- Responsive UI.
 
-## Deployment
+---
 
-The planned deployment architecture is:
+## ☁️ Deployment
+
+The planned deployment architecture uses:
 
 | Component | Platform |
 |---|---|
 | Backend | Render |
 | Frontend | Vercel |
-| Source code | GitHub |
+| Source Code | GitHub |
 
-Deployment steps:
+Production deployment steps:
 
-1. Deploy the FastAPI backend to Render.
-2. Add backend environment variables in the Render dashboard.
-3. Configure CORS to allow the deployed frontend origin.
-4. Deploy the React frontend to Vercel.
-5. Set `VITE_API_BASE_URL` to the deployed backend URL in Vercel.
-6. Test the live application and API endpoints.
+1. Deploy the FastAPI backend on Render.
+2. Configure backend environment variables.
+3. Configure production CORS origins.
+4. Deploy the React frontend on Vercel.
+5. Set `VITE_API_BASE_URL` to the deployed backend URL.
+6. Verify all endpoints through the live website.
 
-Live deployment links will be added after deployment is completed and verified.
+Deployment URLs will be added after successful deployment.
 
-## Security & Privacy
+---
 
-- Store API credentials in environment variables.
-- Never commit `.env` files.
-- Never expose Groq credentials to the frontend.
-- Validate candidate information before using it.
-- Avoid unnecessarily disclosing private contact details.
-- The current in-memory conversation store does not persist sessions after a backend restart.
+## 🔐 Security & Privacy
 
-Keep the GitHub repository private while `candidate.json` contains personal contact information, or remove those details before making the repository public.
+- API credentials are stored using environment variables.
+- `.env` files must never be committed.
+- Groq credentials are never exposed to React.
+- Candidate information is validated before use.
+- Private contact details are excluded from normal AI context.
+- Conversation memory currently uses in-memory storage.
 
-## Roadmap
+Avoid publishing private candidate information in a public repository.
+
+---
+
+## 🗺 Roadmap
 
 - [x] Candidate profile using JSON.
 - [x] Pydantic data validation.
@@ -447,21 +549,25 @@ Keep the GitHub repository private while `candidate.json` contains personal cont
 - [x] FastAPI backend.
 - [x] Normal chat API.
 - [x] React chatbot interface.
-- [x] Local frontend/backend integration.
+- [x] Local frontend-backend integration.
 - [ ] Verify progressive streaming end to end.
 - [ ] Complete conversation memory testing.
 - [ ] Complete Job Match Analyzer testing.
-- [ ] Deploy backend on Render.
-- [ ] Deploy frontend on Vercel.
-- [ ] Add verified live deployment links.
+- [ ] Backend deployment on Render.
+- [ ] Frontend deployment on Vercel.
+- [ ] Add live deployment links.
 - [ ] Add final screenshots.
 
-## Author
+---
 
-**Rushil Patel**  
-B.Tech Artificial Intelligence Student, Parul University
+## 👨‍💻 Author
 
-Interests:
+**Rushil Patel**
+
+B.Tech Artificial Intelligence Student  
+Parul University
+
+### Interests
 
 - Artificial Intelligence
 - Machine Learning
@@ -470,14 +576,20 @@ Interests:
 - Backend Development
 - Open Source Contributions
 
-[GitHub](https://github.com/RUSHILPATEL33) · [LinkedIn](https://linkedin.com/in/rushil-patel-487054312) · [LeetCode](https://leetcode.com/rushilpatel_33)
+<p align="left">
+  <a href="https://github.com/RUSHILPATEL33">GitHub</a> ·
+  <a href="https://linkedin.com/in/rushil-patel-487054312">LinkedIn</a> ·
+  <a href="https://leetcode.com/rushilpatel_33">LeetCode</a>
+</p>
 
 ---
 
-<p align="center">
-  <img src="assets/xo-logo.png" alt="XO AI Assistant" width="100" />
-</p>
+<div align="center">
 
-<h3 align="center">ProfileX — Beyond the Resume. Meet Your AI.</h3>
+  <img src="assets/xo-logo.png" alt="XO AI Assistant" width="75"/>
 
-<p align="center">Built with curiosity, Artificial Intelligence, and a little help from XO. 💜</p>
+  <p><strong>ProfileX — Beyond the Resume. Meet Your AI.</strong></p>
+
+  <sub>Built with curiosity, Artificial Intelligence, and a little help from XO. 💜</sub>
+
+</div>
